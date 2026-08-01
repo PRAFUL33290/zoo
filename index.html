@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itinéraire - Zoo de La Palmyre</title>
+  <style>
+    :root {
+      --primary-color: #2e7d32;
+      --accent-color: #e65100;
+      --bg-color: #f4f6f8;
+      --card-bg: #ffffff;
+      --text-color: #333333;
+      --muted-color: #666666;
+      --border-radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b5e20, #4caf50);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border-left: 5px solid var(--accent-color);
+      padding: 15px 20px;
+      border-radius: var(--border-radius);
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .info-card h3 {
+      color: var(--accent-color);
+      margin-bottom: 5px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #c8e6c9;
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease, opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      background: var(--primary-color);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--primary-color);
+    }
+
+    .timeline-item.completed {
+      opacity: 0.6;
+      background: #e8f5e9;
+    }
+
+    .timeline-item.completed h3 {
+      text-decoration: line-through;
+    }
+
+    .time-badge {
+      display: inline-block;
+      background: var(--primary-color);
+      color: white;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #1b5e20;
+    }
+
+    .timeline-item p {
+      color: var(--muted-color);
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1b5e20;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🦁 Zoo de La Palmyre</h1>
+      <p>Itinéraire de voyage avec ramassage à Bègles</p>
+    </header>
+
+    <div class="info-card">
+      <h3>⏰ Ouverture du Parc</h3>
+      <p>Le zoo ouvre ses portes à <strong>09h00</strong>. Horaires : 9h00 – 19h00.</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">06:45</span>
+        <h3>Départ de Blanquefort</h3>
+        <p>Prise de la rocade (A630) direction Bègles.</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">07:15 - 07:35</span>
+        <h3>Arrêt à Bègles</h3>
+        <p>Récupération des petits cousins, installation des sièges et vérification des sacs.</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">07:35</span>
+        <h3>Départ vers La Palmyre</h3>
+        <p>Trajet via A10 direction Saintes/Paris puis N150 direction Royan (~1h45).</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">09:20</span>
+        <h3>Arrivée au Zoo de La Palmyre</h3>
+        <p>Stationnement sur le parking du zoo et accès aux caisses dès l'ouverture.</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">09:30 - 13:00</span>
+        <h3>Visite du Matin & Spectacles</h3>
+        <p>Découverte des fauves et primates. Spectacle otaries / oiseaux vers 11h10.</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">13:00 - 14:00</span>
+        <h3>Pause Déjeuner</h3>
+        <p>Pique-nique à l'ombre ou pause dans l'un des espaces restauration du parc.</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">14:00 - 16:30</span>
+        <h3>Suite de la Visite & Souvenirs</h3>
+        <p>Découverte des espaces aquatiques, grands grands singes et passage par la boutique.</p>
+      </div>
+
+      <div class="timeline-item" onclick="toggleComplete(this)">
+        <span class="time-badge">17:00</span>
+        <h3>Retour</h3>
+        <p>Départ du zoo pour le trajet du retour vers Bègles puis Blanquefort.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="resetCheckmarks()">Réinitialiser le parcours</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleComplete(element) {
+      element.classList.toggle('completed');
+    }
+
+    function resetCheckmarks() {
+      const items = document.querySelectorAll('.timeline-item');
+      items.forEach(item => item.classList.remove('completed'));
+    }
+  </script>
+</body>
+</html>
